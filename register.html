@@ -1,0 +1,99 @@
+
+
+
+
+
+
+{% extends "base.html" %}
+{% block title %}Register — FoodShare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card p-4 shadow-lg">
+      <div class="text-center mb-4">
+        <div class="mb-3">
+          <i class="fas fa-user-plus fa-3x text-success"></i>
+        </div>
+        <h3 class="mb-1">Join FoodShare</h3>
+        <p class="text-muted small">Start making a difference in your community</p>
+      </div>
+      
+      <form method="post" action="{{ url_for('register') }}">
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            <i class="fas fa-user me-2"></i>Full Name
+          </label>
+          <input class="form-control form-control-lg" name="name" placeholder="Your name (optional)">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label fw-semibold">
+            <i class="fas fa-phone me-2"></i>Phone Number
+          </label>
+          <input class="form-control form-control-lg" name="phone" required placeholder="+91xxxxxxxxxx" type="tel">
+          <small class="text-muted">Include country code for international numbers</small>
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            <i class="fas fa-user-tag me-2"></i>I want to...
+          </label>
+          <div class="row g-2">
+            <div class="col-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="role" id="role-donor" value="donor" checked>
+                <label class="form-check-label" for="role-donor">
+                  <div class="text-center">
+                    <i class="fas fa-hand-holding-heart fa-2x text-primary d-block mb-1"></i>
+                    <small>Donate Food</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="role" id="role-receiver" value="receiver">
+                <label class="form-check-label" for="role-receiver">
+                  <div class="text-center">
+                    <i class="fas fa-utensils fa-2x text-success d-block mb-1"></i>
+                    <small>Receive Food</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="role" id="role-delivery" value="delivery">
+                <label class="form-check-label" for="role-delivery">
+                  <div class="text-center">
+                    <i class="fas fa-truck fa-2x text-info d-block mb-1"></i>
+                    <small>Deliver Food</small>
+                  </div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="d-grid gap-2">
+          <button class="btn btn-success btn-lg" type="submit">
+            <i class="fas fa-check-circle me-2"></i>Create Account
+          </button>
+          <div class="text-center">
+            <span class="text-muted small">Already have an account?</span>
+            <a href="{{ url_for('login') }}" class="text-decoration-none">Log in</a>
+          </div>
+        </div>
+      </form>
+    </div>
+    
+    <div class="text-center mt-4">
+      <div class="alert alert-info d-inline-block">
+        <i class="fas fa-info-circle me-2"></i>
+        <small>By registering, you agree to help reduce food waste and support your community</small>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Create Listing — FoodShare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card p-4 shadow-lg">
+      <div class="text-center mb-4">
+        <div class="mb-3">
+          <i class="fas fa-plus-circle fa-3x text-success"></i>
+        </div>
+        <h3 class="mb-1">Create Food Listing</h3>
+        <p class="text-muted small">Share your surplus food with the community</p>
+      </div>
+      
+      <form method="post" action="{{ url_for('donor_create') }}" enctype="multipart/form-data">
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            <i class="fas fa-camera me-2"></i>Food Image
+          </label>
+          <div class="input-group">
+            <input type="file" class="form-control" name="food_image" accept="image/*" id="foodImage">
+            <label class="input-group-text" for="foodImage">
+              <i class="fas fa-upload"></i>
+            </label>
+          </div>
+          <small class="text-muted">Upload a photo of the food (optional)</small>
+          <div id="imagePreview" class="mt-2"></div>
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            <i class="fas fa-tag me-2"></i>Listing Title
+          </label>
+          <input class="form-control form-control-lg" name="title" required placeholder="e.g., Fresh Vegetables, Cooked Meals">
+        </div>
+        
+        <div class="mb-4">
+          <label class="form-label fw-semibold">
+            <i class="fas fa-align-left me-2"></i>Description
+          </label>
+          <textarea class="form-control" name="description" rows="4" placeholder="Describe the food items, condition, and any special instructions..."></textarea>
+        </div>
+        
+        <div class="row g-3 mb-4">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              <i class="fas fa-utensils me-2"></i>Servings Available
+            </label>
+            <input class="form-control form-control-lg" type="number" name="servings" min="1" value="1" placeholder="Number of servings">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">
+              <i class="fas fa-clock me-2"></i>Pickup Time
+            </label>
+            <input class="form-control form-control-lg" name="pickup_time" placeholder="ASAP or 2:00 PM">
+          </div>
+        </div>
+
+        <div class="alert alert-info d-flex align-items-center">
+          <i class="fas fa-info-circle me-2"></i>
+          <div>
+            <strong>Tip:</strong> Be specific about pickup times and food condition to help receivers plan better.
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button class="btn btn-success btn-lg" type="submit">
+            <i class="fas fa-share-alt me-2"></i>Share Food Now
+          </button>
+          <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('foodImage').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  const preview = document.getElementById('imagePreview');
+  
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      preview.innerHTML = `
+        <div class="mt-2">
+          <img src="${e.target.result}" class="img-thumbnail" style="max-height: 200px; width: auto;">
+          <small class="d-block text-muted mt-1">Image preview</small>
+        </div>
+      `;
+    };
+    reader.readAsDataURL(file);
+  } else {
+    preview.innerHTML = '';
+  }
+});
+</script>
+{% endblock %}
